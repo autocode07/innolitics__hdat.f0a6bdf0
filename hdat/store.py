@@ -118,13 +118,14 @@ class GoldenStore:
         return os.path.join(self.root, suite_id, case_id + '.json')
 
     def _strip_result(self, result):
-        # we don't do a deep copy until we have deleted the potentially large
-        # "context" key
-        shallow_copied_result = copy.copy(result)
-        try:
-            del shallow_copied_result['context']
-            del shallow_copied_result['case_input']
-        except KeyError:
-            pass
-        deeply_copied_result = copy.deepcopy(shallow_copied_result)
-        return deeply_copied_result
+        """TODO: Implement this function"""
+        # Create a deep copy to avoid modifying the original result
+        stripped = copy.deepcopy(result)
+    
+        # Remove run-specific fields that shouldn't be part of golden results
+        fields_to_remove = ['result_id', 'ran_on']
+    
+        for field in fields_to_remove:
+            stripped.pop(field, None)
+    
+        return stripped
