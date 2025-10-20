@@ -115,6 +115,7 @@ class GoldenStore:
             json.dump(result, golden_file, sort_keys=True, indent=4)
 
     def _golden_filename(self, suite_id, case_id):
+        """TODO: Implement this function"""
         return os.path.join(self.root, suite_id, case_id + '.json')
 
     def _strip_result(self, result):
