@@ -66,18 +66,17 @@ class Archive:
                 yield from self.select_recents_suite(entry)
 
     def insert(self, result):
+        """TODO: Implement this function"""
         suite_id = result['suite_id']
         case_id = result['case_id']
         result_id = result['result_id']
-
+    
+        # Create the directory structure
         case_directory = os.path.join(self.root, suite_id, case_id)
         os.makedirs(case_directory, exist_ok=True)
-
+    
+        # Get the full filename and save the result
         result_filename = self._result_filename(suite_id, case_id, result_id)
-
-        if os.path.isfile(result_filename):
-            raise IOError('Result file exists "{}"'.format(result_filename))
-
         with open(result_filename, 'wb') as result_file:
             pickle.dump(result, result_file)
 
