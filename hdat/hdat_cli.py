@@ -39,12 +39,19 @@ def parse_arguments(arguments):
 
 
 def _format_cases_status(cases_status):
-    return 'PASS: {}, FAIL: {}, UNKNOWN: {}, ERROR: {}'.format(
-        cases_status['pass'],
-        cases_status['fail'],
-        cases_status['unknown'],
-        cases_status['error'],
-    )
+    """TODO: Implement this function"""
+    parts = []
+    
+    if 'pass' in cases_status and cases_status['pass'] > 0:
+        parts.append(f"{cases_status['pass']} passed")
+    
+    if 'fail' in cases_status and cases_status['fail'] > 0:
+        parts.append(f"{cases_status['fail']} failed")
+    
+    if 'error' in cases_status and cases_status['error'] > 0:
+        parts.append(f"{cases_status['error']} errors")
+    
+    return ", ".join(parts)
 
 
 def hdat_cli(arguments, suites, golden_store, archive, git_info):
