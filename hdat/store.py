@@ -81,10 +81,6 @@ class Archive:
         with open(result_filename, 'wb') as result_file:
             pickle.dump(result, result_file)
 
-    def read_result(self, filename):
-        with open(filename, 'rb') as result_file:
-            return pickle.load(result_file)
-
     def _result_filename(self, suite_id, case_id, result_id):
         return os.path.join(self.root, suite_id, case_id, result_id + '.pkl')
 
